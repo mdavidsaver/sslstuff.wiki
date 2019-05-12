@@ -25,6 +25,7 @@ Create a CA and a server certificate.
 
 ```sh
 git clone https://github.com/mdavidsaver/sslstuff
+cd sslstuff
 ./createca.py --expire 365 theca "CN=Example CA"
 ./createcert.py --server theca vpnserver "CN=vpnhostname"
 ```
