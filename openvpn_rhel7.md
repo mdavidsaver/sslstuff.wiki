@@ -36,6 +36,10 @@ Now create at least one client cert.
 ./createcert.py --client theca user1 "CN=username1"
 ```
 
+Note that issuing client keys in this manner is not ideal,
+but is far more convenient than the full certificate request
+process.
+
 ## Server network configuration
 
 The guide assume the VPN is to be bridged with one of the VPN server's physical NICs.
@@ -162,4 +166,30 @@ To enable automatic start on boot:
 
 ```
 systemctl enable openvpn@server.service
+```
+
+## Client configuration
+
+Clients will need the following, 
+
+```
+dev tap0
+
+proto tcp-client
+remote 128.3.48.221
+
+client
+auth-user-pass
+nobind
+float
+persist-key
+resolv-retry 300
+persist-tun
+
+ca theca.pem
+cert user1.pem
+key user1.key
+remote-cert-tls server
+
+cipher AES-256-CBC
 ```
